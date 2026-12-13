@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathology Lab — Report Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark"><span class="brand-cross">✚</span></div>
+        <div><strong>Lab<span>ora</span></strong><small>REPORT STUDIO</small></div>
+      </div>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="nav">
+        <button class="nav-item active" data-page="dashboard"><span class="nav-icon">▦</span> Overview</button>
+        <button class="nav-item" data-page="reports"><span class="nav-icon">▤</span> Reports <span class="nav-count" id="reportCount">0</span></button>
+        <button class="nav-item" data-page="templates"><span class="nav-icon">▧</span> Report templates</button>
+      </nav>
+      <div class="workspace-label settings-label">CONFIGURATION</div>
+      <nav class="nav">
+        <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span> Laboratory profile</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-icon">✦</div>
+          <strong>Need a hand?</strong>
+          <p>Manage templates and create consistent, professional reports.</p>
+          <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API documentation ↗</a>
+        </div>
+        <div class="user-mini"><div class="avatar">LA</div><div><strong>Lab Administrator</strong><small>Local workspace</small></div><span class="online-dot"></span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Overview</strong></div>
+        <div class="top-actions">
+          <span class="connection"><i></i><span id="connectionText">Checking API…</span></span>
+          <button class="icon-button" id="refreshBtn" title="Refresh">↻</button>
+          <div class="top-avatar">LA</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="page-heading">
+          <div><div class="eyebrow">YOUR LABORATORY AT A GLANCE</div><h1>Good day, Admin <span class="wave">✦</span></h1><p>Manage diagnostic reports and laboratory templates from one place.</p></div>
+          <button class="btn btn-primary" id="newReportBtn"><span>＋</span> Create new report</button>
+        </div>
+        <div class="stat-grid">
+          <article class="stat-card"><div class="stat-top"><span>Total reports</span><span class="stat-icon blue">▤</span></div><div class="stat-value" id="statReports">—</div><div class="stat-foot">In this server session</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Available templates</span><span class="stat-icon violet">▧</span></div><div class="stat-value" id="statTemplates">—</div><div class="stat-foot">Active report formats</div></article>
+          <article class="stat-card"><div class="stat-top"><span>Report categories</span><span class="stat-icon mint">◈</span></div><div class="stat-value" id="statCategories">—</div><div class="stat-foot">Across your templates</div></article>
+        </div>
+        <div class="content-grid">
+          <section class="panel recent-panel">
+            <div class="panel-heading"><div><h2>Recent reports</h2><p>Your latest generated reports</p></div><button class="text-button" data-go="reports">View all reports <span>→</span></button></div>
+            <div id="recentReports" class="table-wrap"><div class="loading-state">Loading recent reports…</div></div>
+          </section>
+          <section class="panel quick-panel">
+            <div class="panel-heading"><div><h2>Quick actions</h2><p>Get started with a task</p></div></div>
+            <button class="quick-action" id="quickCreate"><span class="quick-icon blue">＋</span><span><strong>Create a report</strong><small>Enter patient details and test results</small></span><b>→</b></button>
+            <button class="quick-action" data-go="templates"><span class="quick-icon violet">▧</span><span><strong>Manage templates</strong><small>Add or edit report formats</small></span><b>→</b></button>
+            <button class="quick-action" data-go="settings"><span class="quick-icon mint">⚙</span><span><strong>Laboratory profile</strong><small>Configure branding and signatory</small></span><b>→</b></button>
+            <div class="notice"><span>ⓘ</span><p><strong>Session storage</strong><br>Data is currently held in server memory and will reset when the backend restarts.</p></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="page" id="page-templates">
+        <div class="page-heading">
+          <div><div class="eyebrow">REPORT CONFIGURATION</div><h1>Report templates</h1><p>Create reusable JSON formats for different diagnostic investigations.</p></div>
+          <button class="btn btn-primary" id="addTemplateBtn"><span>＋</span> New template</button>
+        </div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="templateSearch" placeholder="Search templates…"></div><span class="muted" id="templateCountLabel"></span></div>
+        <div class="template-grid" id="templateGrid"><div class="loading-state">Loading templates…</div></div>
+      </section>
+
+      <section class="page" id="page-reports">
+        <div class="page-heading">
+          <div><div class="eyebrow">REPORT ARCHIVE</div><h1>Generated reports</h1><p>Reports created during the current backend session.</p></div>
+          <button class="btn btn-primary" id="reportsNewBtn"><span>＋</span> Create new report</button>
+        </div>
+        <div class="toolbar"><div class="search-box"><span>⌕</span><input id="reportSearch" placeholder="Search by patient, report number or test…"></div><span class="muted" id="reportsCountLabel"></span></div>
+        <section class="panel"><div class="table-wrap" id="allReports"><div class="loading-state">Loading reports…</div></div></section>
+      </section>
+
+      <section class="page" id="page-create">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">NEW DIAGNOSTIC REPORT</div><h1>Create report</h1><p>Choose a template, enter patient details and record verified results.</p></div><button class="btn btn-ghost" data-go="templates">Browse templates</button></div>
+        <div class="step-strip"><div class="step active"><i>1</i><span>Patient & test details</span></div><div class="step-line"></div><div class="step"><i>2</i><span>Review & generate</span></div></div>
+        <form id="reportForm">
+          <div class="form-layout">
+            <div class="form-main">
+              <section class="panel form-panel">
+                <div class="form-section-heading"><span class="section-number">01</span><div><h2>Report information</h2><p>Select the investigation template and sample details.</p></div></div>
+                <div class="field-grid">
+                  <label class="field full"><span>Report template <em>*</em></span><select id="reportTemplate" required><option value="">Select a report template</option></select></label>
+                  <label class="field"><span>Sample type</span><input id="sampleType" placeholder="e.g. Whole blood"></label>
+                  <label class="field"><span>Collection date & time</span><input id="collectedAt" type="datetime-local"></label>
+                </div>
+              </section>
+              <section class="panel form-panel">
+                <div class="form-section-heading"><span class="section-number">02</span><div><h2>Patient information</h2><p>Enter the details exactly as provided by the patient or referring facility.</p></div></div>
+                <div class="field-grid">
+                  <label class="field full"><span>Patient full name <em>*</em></span><input id="patientName" required maxlength="150" placeholder="Enter patient's full name"></label>
+                  <label class="field"><span>Age</span><input id="patientAge" placeholder="e.g. 32 years"></label>
+                  <label class="field"><span>Sex</span><select id="patientSex"><option value="">Select sex</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+                  <label class="field"><span>Patient ID</span><input id="patientId" placeholder="Optional patient identifier"></label>
+                  <label class="field"><span>Contact number</span><input id="patientContact" placeholder="Optional"></label>
+                  <label class="field full"><span>Referring doctor</span><input id="referringDoctor" placeholder="Doctor / referring facility"></label>
+                </div>
+              </section>
+              <section class="panel form-panel">
+                <div class="form-section-heading"><span class="section-number">03</span><div><h2>Investigation results</h2><p>Fields are generated from the selected JSON template.</p></div></div>
+                <div id="dynamicFields"><div class="empty-inline">Select a report template to load its investigation fields.</div></div>
+              </section>
+              <section class="panel form-panel">
+                <div class="form-section-heading"><span class="section-number">04</span><div><h2>Verification & remarks</h2><p>Administrative details for the report.</p></div></div>
+                <div class="field-grid">
+                  <label class="field"><span>Verified by</span><input id="verifiedBy" placeholder="Name of verifying professional"></label>
+                  <label class="field full"><span>Remarks</span><textarea id="remarks" rows="3" placeholder="Optional observations or report remarks"></textarea></label>
+                </div>
+                <div class="medical-note"><span>ⓘ</span> Enter results from the actual laboratory investigation. Review reference intervals and verify all findings before authorizing a report.</div>
+              </section>
+            </div>
+            <aside class="form-aside">
+              <div class="panel summary-card"><h3>Report checklist</h3><div class="check-row"><span class="check-bullet">1</span><span>Choose report template</span></div><div class="check-row"><span class="check-bullet">2</span><span>Complete patient details</span></div><div class="check-row"><span class="check-bullet">3</span><span>Enter investigation results</span></div><div class="check-row"><span class="check-bullet">4</span><span>Review before issuing</span></div><div class="summary-divider"></div><div class="summary-meta"><span>Storage</span><strong>In-memory session</strong></div><div class="summary-meta"><span>Output</span><strong>PDF document</strong></div></div>
+              <div class="aside-tip"><span>✦</span><div><strong>Consistent reporting</strong><p>All report layouts inherit the laboratory name, logo and signatory configured in Laboratory Profile.</p></div></div>
+              <button class="btn btn-primary btn-block" type="submit" id="generateBtn">Generate report <span>→</span></button>
+              <button class="btn btn-ghost btn-block" type="button" id="cancelCreate">Cancel</button>
+            </aside>
+          </div>
+        </form>
+      </section>
+
+      <section class="page" id="page-template-editor">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">TEMPLATE DESIGN</div><h1 id="templateEditorTitle">New template</h1><p>Define sections and fields using the report template JSON structure.</p></div><button class="btn btn-ghost" data-go="templates">← Back to templates</button></div>
+        <div class="editor-layout">
+          <section class="panel form-panel">
+            <div class="form-section-heading"><span class="section-number">01</span><div><h2>Template details</h2><p>Set a unique identifier and display name.</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span>Template ID <em>*</em></span><input id="tplId" placeholder="e.g. liver_function"></label>
+              <label class="field"><span>Template name <em>*</em></span><input id="tplName" placeholder="e.g. Liver Function Test"></label>
+              <label class="field"><span>Category <em>*</em></span><input id="tplCategory" placeholder="e.g. Biochemistry"></label>
+              <label class="field"><span>Version</span><input id="tplVersion" type="number" min="1" value="1"></label>
+              <label class="field full"><span>Description</span><input id="tplDescription" placeholder="Short description of this report"></label>
+            </div>
+            <div class="editor-subhead"><div><h2>Template JSON</h2><p>Sections contain fields. Each field's <code>id</code> is used as the result key.</p></div><button class="text-button" id="formatJson">Format JSON</button></div>
+            <label class="field"><textarea id="templateJson" class="code-editor" spellcheck="false" rows="22"></textarea></label>
+            <div class="editor-actions"><button class="btn btn-ghost" id="cancelTemplate">Cancel</button><button class="btn btn-primary" id="saveTemplate">Save template</button></div>
+          </section>
+          <aside class="panel editor-help"><div class="help-icon large">⌘</div><h3>Template field reference</h3><p>Use these supported field types in your JSON definition.</p>
+            <div class="type-row"><code>number</code><span>Numeric result with optional unit and reference range.</span></div>
+            <div class="type-row"><code>text</code><span>Short text result.</span></div>
+            <div class="type-row"><code>textarea</code><span>Long-form observation or comment.</span></div>
+            <div class="type-row"><code>boolean</code><span>True / false result.</span></div>
+            <div class="type-row"><code>select</code><span>Choose one value from an options list.</span></div>
+            <div class="notice"><span>ⓘ</span><p>Reference ranges are laboratory-configured guidance, not universal diagnostic thresholds.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-settings">
+        <div class="page-heading"><div><div class="eyebrow">BRAND & REPORT IDENTITY</div><h1>Laboratory profile</h1><p>These details appear on generated report PDFs.</p></div><button class="btn btn-primary" id="saveSettings">Save changes</button></div>
+        <div class="settings-layout">
+          <section class="panel form-panel">
+            <div class="form-section-heading"><span class="section-number">01</span><div><h2>Laboratory details</h2><p>Official name and contact information.</p></div></div>
+            <div class="field-grid">
+              <label class="field full"><span>Laboratory name <em>*</em></span><input id="labName" required></label>
+              <label class="field full"><span>Tagline / department</span><input id="labTagline"></label>
+              <label class="field full"><span>Address</span><textarea id="labAddress" rows="2"></textarea></label>
+              <label class="field"><span>Phone</span><input id="labPhone"></label>
+              <label class="field"><span>Email</span><input id="labEmail" type="email"></label>
+              <label class="field full"><span>Registration number</span><input id="labRegistration"></label>
+            </div>
+            <div class="form-section-heading settings-subsection"><span class="section-number">02</span><div><h2>Report branding</h2><p>Upload a laboratory logo for the report header.</p></div></div>
+            <div class="logo-upload">
+              <div class="logo-preview" id="logoPreview"><span>✚</span></div>
+              <div class="upload-copy"><strong>Laboratory logo</strong><p>PNG or JPG image. A square or horizontal logo works best.</p><label class="btn btn-ghost upload-btn">Choose image<input type="file" id="logoFile" accept="image/png,image/jpeg"></label><button class="text-button danger-text" id="removeLogo" type="button">Remove logo</button></div>
+            </div>
+            <div class="field-grid single-field"><label class="field full"><span>Report footer note</span><textarea id="labFooter" rows="2"></textarea></label></div>
+            <div class="form-section-heading settings-subsection"><span class="section-number">03</span><div><h2>Authorized signatory</h2><p>Displayed at the bottom of generated reports.</p></div></div>
+            <div class="field-grid">
+              <label class="field"><span>Name</span><input id="signatoryName"></label>
+              <label class="field"><span>Qualification / designation</span><input id="signatoryQualification"></label>
+            </div>
+          </section>
+          <aside class="panel preview-brand"><div class="eyebrow">REPORT HEADER PREVIEW</div><div class="mini-report"><div class="mini-logo" id="miniLogo">✚</div><h3 id="previewLabName">ABC Diagnostic Centre</h3><p id="previewTagline">Pathology & Diagnostic Laboratory</p><div class="mini-rule"></div><strong>INVESTIGATION REPORT</strong><div class="mini-lines"><i></i><i></i><i></i></div><div class="mini-table"><i></i><i></i><i></i><i></i></div></div><p class="preview-caption">A simplified preview of your report identity.</p></aside>
+        </div>
+      </section>
+
+      <section class="page" id="page-preview">
+        <div class="page-heading"><div><div class="eyebrow">GENERATED DOCUMENT</div><h1>Report ready</h1><p id="previewReportMeta">Your report has been generated.</p></div><div class="heading-actions"><button class="btn btn-ghost" id="backToReports">Back to reports</button><button class="btn btn-primary" id="downloadPdf">↓ Download PDF</button></div></div>
+        <div class="pdf-frame-wrap"><iframe id="pdfFrame" title="Generated pathology report PDF"></iframe></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion"></div>
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
