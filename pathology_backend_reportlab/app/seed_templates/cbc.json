@@ -1,0 +1,66 @@
+{
+  "template_id": "cbc",
+  "name": "Complete Blood Count (CBC)",
+  "category": "Hematology",
+  "description": "Complete blood count",
+  "version": 1,
+  "active": true,
+  "sections": [
+    {
+      "title": "Hemogram",
+      "fields": [
+        {
+          "id": "hemoglobin",
+          "label": "Hemoglobin",
+          "type": "number",
+          "unit": "g/dL",
+          "reference_range": {
+            "text": "Use lab-specific range"
+          }
+        },
+        {
+          "id": "rbc_count",
+          "label": "RBC Count",
+          "type": "number",
+          "unit": "million/\u00b5L"
+        },
+        {
+          "id": "total_wbc",
+          "label": "Total WBC Count",
+          "type": "number",
+          "unit": "/\u00b5L"
+        },
+        {
+          "id": "platelet_count",
+          "label": "Platelet Count",
+          "type": "number",
+          "unit": "/\u00b5L"
+        },
+        {
+          "id": "pcv",
+          "label": "Packed Cell Volume (PCV)",
+          "type": "number",
+          "unit": "%"
+        },
+        {
+          "id": "mcv",
+          "label": "MCV",
+          "type": "number",
+          "unit": "fL"
+        },
+        {
+          "id": "mch",
+          "label": "MCH",
+          "type": "number",
+          "unit": "pg"
+        },
+        {
+          "id": "mchc",
+          "label": "MCHC",
+          "type": "number",
+          "unit": "g/dL"
+        }
+      ]
+    }
+  ]
+}

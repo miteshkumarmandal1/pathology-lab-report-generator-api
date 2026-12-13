@@ -1,0 +1,33 @@
+{
+  "template_id": "malaria",
+  "name": "Malaria Parasite Examination",
+  "category": "Hematology",
+  "description": "Peripheral smear examination for malaria parasite",
+  "version": 1,
+  "active": true,
+  "sections": [
+    {
+      "title": "Microscopy / Parasite Examination",
+      "fields": [
+        {
+          "id": "mp_result",
+          "label": "Malarial Parasite",
+          "type": "select",
+          "options": [
+            "Not detected",
+            "P. vivax detected",
+            "P. falciparum detected",
+            "Mixed infection detected"
+          ],
+          "required": true
+        },
+        {
+          "id": "smear_comment",
+          "label": "Smear Comment",
+          "type": "textarea",
+          "required": false
+        }
+      ]
+    }
+  ]
+}

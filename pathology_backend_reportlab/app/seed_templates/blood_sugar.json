@@ -1,0 +1,47 @@
+{
+  "template_id": "blood_sugar",
+  "name": "Blood Sugar Report",
+  "category": "Biochemistry",
+  "description": "Blood glucose investigations",
+  "version": 1,
+  "active": true,
+  "sections": [
+    {
+      "title": "Blood Glucose",
+      "fields": [
+        {
+          "id": "fasting_glucose",
+          "label": "Fasting Blood Glucose",
+          "type": "number",
+          "unit": "mg/dL",
+          "required": false,
+          "reference_range": {
+            "min": 70,
+            "max": 99,
+            "text": "70\u201399 mg/dL"
+          },
+          "method": "GOD-POD"
+        },
+        {
+          "id": "post_prandial_glucose",
+          "label": "Postprandial Blood Glucose",
+          "type": "number",
+          "unit": "mg/dL",
+          "required": false,
+          "reference_range": {
+            "text": "Laboratory-defined range"
+          },
+          "method": "GOD-POD"
+        },
+        {
+          "id": "random_glucose",
+          "label": "Random Blood Glucose",
+          "type": "number",
+          "unit": "mg/dL",
+          "required": false,
+          "method": "GOD-POD"
+        }
+      ]
+    }
+  ]
+}

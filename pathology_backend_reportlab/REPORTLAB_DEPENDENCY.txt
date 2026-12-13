@@ -1,0 +1,7 @@
+Replace WeasyPrint with ReportLab:
+
+pip uninstall weasyprint -y
+pip install reportlab
+
+If you maintain requirements.txt, remove the weasyprint entry and add:
+reportlab>=4.0
