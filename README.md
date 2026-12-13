@@ -283,7 +283,3 @@ Potential future improvements:
 Issues and pull requests are welcome. For substantial changes, open an issue first to discuss the proposed implementation.
 
 When contributing, please avoid committing secrets, environment files, virtual environments, generated patient reports, or real patient information.
-
-## License
-
-No license has been assigned yet. Add a `LICENSE` file before describing this project as open source. If you intend to allow reuse under the MIT License, add the standard MIT license text and update this section accordingly.
